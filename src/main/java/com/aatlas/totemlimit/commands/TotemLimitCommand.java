@@ -32,7 +32,7 @@ public class TotemLimitCommand implements CommandExecutor {
                         return TotemLimitCommand.this.onCommand(sender, this, label, args);
                     }
                 };
-                cmd.setPermission("totemlimit.admin");
+                cmd.setPermission("aatlas.totemlimit.admin");
                 cmd.setPermissionMessage(plugin.getLanguageManager().getMessage("no-permission"));
                 commandMap.register(plugin.getDescription().getName(), cmd);
             }
@@ -43,7 +43,7 @@ public class TotemLimitCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!sender.hasPermission("totemlimit.admin")) {
+        if (!sender.hasPermission("aatlas.totemlimit.admin")) {
             sender.sendMessage(ChatColor.RED + plugin.getLanguageManager().getMessage("no-permission"));
             return true;
         }

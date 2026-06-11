@@ -28,7 +28,7 @@ public class TotemLimitListener implements Listener {
     @EventHandler
     public void onPlayerPickupItem(PlayerPickupItemEvent event) {
         Player player = event.getPlayer();
-        if (player.hasPermission("totemlimit.bypass")) {
+        if (player.hasPermission("aatlas.totemlimit.bypass")) {
             return;
         }
         ItemStack item = event.getItem().getItemStack();
@@ -41,7 +41,7 @@ public class TotemLimitListener implements Listener {
             } else {
                 checkAndDropExcessTotems(player);
             }
-        } else if (item.getType().toString().contains("SHULKER_BOX") && plugin.getConfigManager().isRestrictTotemsInContainers() && !player.hasPermission("totemlimit.bypass.containers")) {
+        } else if (item.getType().toString().contains("SHULKER_BOX") && plugin.getConfigManager().isRestrictTotemsInContainers() && !player.hasPermission("aatlas.totemlimit.bypass.containers")) {
             // Check and remove totems from picked up shulker box
             boolean removed = removeTotemsFromShulkerItem(item, player);
             if (removed) {
@@ -54,7 +54,7 @@ public class TotemLimitListener implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        if (player.hasPermission("totemlimit.bypass")) {
+        if (player.hasPermission("aatlas.totemlimit.bypass")) {
             return;
         }
         checkAndDropExcessTotems(player);
@@ -65,7 +65,7 @@ public class TotemLimitListener implements Listener {
     public void onInventoryClose(InventoryCloseEvent event) {
         if (event.getPlayer() instanceof Player) {
             Player player = (Player) event.getPlayer();
-            if (player.hasPermission("totemlimit.bypass")) {
+            if (player.hasPermission("aatlas.totemlimit.bypass")) {
                 return;
             }
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
@@ -79,7 +79,7 @@ public class TotemLimitListener implements Listener {
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player)) return;
         Player player = (Player) event.getWhoClicked();
-        if (player.hasPermission("totemlimit.bypass")) {
+        if (player.hasPermission("aatlas.totemlimit.bypass")) {
             return;
         }
         if (!plugin.getConfigManager().isRestrictTotemsInContainers()) return;
@@ -92,7 +92,7 @@ public class TotemLimitListener implements Listener {
         if (!isRestrictedInventory) return;
 
         if (clickedInventory != null && clickedInventory.getType() == event.getView().getType() && cursor != null && cursor.getType() == Material.TOTEM_OF_UNDYING) {
-            if (!player.hasPermission("totemlimit.bypass.containers")) {
+            if (!player.hasPermission("aatlas.totemlimit.bypass.containers")) {
                 event.setCancelled(true);
                 String message = plugin.getLanguageManager().getMessage("cannot-place-in-container");
                 sendActionBar(player, ChatColor.translateAlternateColorCodes('&', message));
@@ -101,7 +101,7 @@ public class TotemLimitListener implements Listener {
         }
 
         if (event.isShiftClick() && currentItem != null && currentItem.getType() == Material.TOTEM_OF_UNDYING && event.getClickedInventory() != event.getView().getTopInventory()) {
-            if (!player.hasPermission("totemlimit.bypass.containers")) {
+            if (!player.hasPermission("aatlas.totemlimit.bypass.containers")) {
                 event.setCancelled(true);
                 String message = plugin.getLanguageManager().getMessage("cannot-place-in-container");
                 sendActionBar(player, ChatColor.translateAlternateColorCodes('&', message));
@@ -143,7 +143,7 @@ public class TotemLimitListener implements Listener {
 
     private void checkAndRemoveTotemsFromContainers(Player player) {
         if (!plugin.getConfigManager().isRestrictTotemsInContainers()) return;
-        if (player.hasPermission("totemlimit.bypass.containers")) return;
+        if (player.hasPermission("aatlas.totemlimit.bypass.containers")) return;
 
         boolean removedFromEnder = removeTotemsAndDrop(player.getEnderChest(), player);
         boolean removedFromShulker = false;
