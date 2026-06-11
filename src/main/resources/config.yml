@@ -1,0 +1,7 @@
+max-totem: 2
+language: en_US
+commands:
+  aliases:
+    - tl
+    - totemlimit
+restrict-totems-in-containers: true

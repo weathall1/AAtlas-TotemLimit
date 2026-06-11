@@ -1,0 +1,6 @@
+pickup-denied: "&cʏᴏᴜ ᴄᴀɴɴᴏᴛ ᴘɪᴄᴋ ᴜᴘ ᴍᴏʀᴇ ᴛʜᴀɴ {amount} ᴛᴏᴛᴇᴍѕ!"
+config-reloaded: "Configuration reloaded."
+amount-set: "Totem limit set to {amount}."
+invalid-amount: "Invalid amount. Please enter a positive integer."
+no-permission: "You do not have permission to use this command."
+cannot-place-in-container: "&cYou cannot place Totems in Shulker Boxes or Ender Chests!"
