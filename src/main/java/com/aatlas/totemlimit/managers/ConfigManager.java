@@ -23,7 +23,19 @@ public class ConfigManager {
         FileConfiguration config = plugin.getConfig();
 
         maxTotem = config.getInt("max-totem", 1);
+        if (maxTotem < 1) {
+            plugin.getLogger().warning("Invalid max-totem value (" + maxTotem + "); clamping to 1.");
+            maxTotem = 1;
+        }
+
         languageFileName = config.getString("language", "en_US");
+        if (languageFileName == null || languageFileName.trim().isEmpty()) {
+            languageFileName = "en_US";
+            plugin.getLogger().warning("Invalid language value; falling back to en_US.");
+        } else {
+            languageFileName = languageFileName.trim();
+        }
+
         commandAliases = config.getStringList("commands.aliases");
         if (commandAliases.isEmpty()) {
             commandAliases = new ArrayList<>();
@@ -46,7 +58,7 @@ public class ConfigManager {
     }
 
     public void setMaxTotem(int maxTotem) {
-        this.maxTotem = maxTotem;
+        this.maxTotem = Math.max(1, maxTotem);
     }
 
     public String getLanguageFileName() {
