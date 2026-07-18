@@ -3,6 +3,11 @@ main: com.aatlas.totemlimit.TotemLimit
 version: 1.0
 api-version: 1.21
 author: weathall1
+commands:
+  totemlimit:
+    aliases: [tl]
+    description: Main TotemLimit command
+    permission: aatlas.totemlimit.admin
 permissions:
   aatlas.totemlimit.admin:
     description: Allows access to TotemLimit admin commands

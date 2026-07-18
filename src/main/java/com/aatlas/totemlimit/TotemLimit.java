@@ -26,8 +26,12 @@ public class TotemLimit extends JavaPlugin {
         listener = new TotemLimitListener(this);
         getServer().getPluginManager().registerEvents(listener, this);
 
-        // Initialize and register command with aliases
-        commandExecutor = new TotemLimitCommand(this, configManager.getCommandAliases());
+        // Register command via plugin.yml declaration
+        commandExecutor = new TotemLimitCommand(this);
+        org.bukkit.command.PluginCommand cmd = getCommand("totemlimit");
+        if (cmd != null) {
+            cmd.setExecutor(commandExecutor);
+        }
 
         // PlaceholderAPI support
         if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
