@@ -4,12 +4,12 @@ version: 1.0
 api-version: 1.21
 author: weathall1
 permissions:
-  totemlimit.admin:
+  aatlas.totemlimit.admin:
     description: Allows access to TotemLimit admin commands
     default: op
-  totemlimit.bypass:
+  aatlas.totemlimit.bypass:
     description: Allows bypassing the entire TotemLimit restrictions
     default: false
-  totemlimit.bypass.containers:
+  aatlas.totemlimit.bypass.containers:
     description: Allows placing Totems in Shulker Boxes and Ender Chests despite restrictions
     default: false
